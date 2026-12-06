@@ -769,61 +769,130 @@ export const AdminPipelineOpsPage: React.FC = () => {
             </Button>
           </div>
 
-          <input
-            type="text"
-            required
-            placeholder="Step 1 Subject *"
-            value={cForm.step1Subject}
-            onChange={(e) => setCForm({ ...cForm, step1Subject: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-          />
-          <textarea
-            rows={3}
-            required
-            placeholder="Step 1 Body *"
-            value={cForm.step1Body}
-            onChange={(e) => setCForm({ ...cForm, step1Body: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-          />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {/* Step 1 Email Inputs */}
+          <div>
+            <label className="block text-xs font-semibold text-slate-700">Step 1 Subject *</label>
+            <input
+              type="text"
+              required
+              placeholder="e.g., Question regarding {{companyName}} procurement"
+              value={cForm.step1Subject}
+              onChange={(e) => setCForm({ ...cForm, step1Subject: e.target.value })}
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700">Step 1 Body *</label>
             <textarea
               rows={3}
-              placeholder="Step 2 Follow-Up Body"
+              required
+              placeholder="Initial outreach message template..."
+              value={cForm.step1Body}
+              onChange={(e) => setCForm({ ...cForm, step1Body: e.target.value })}
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+            />
+          </div>
+
+          {/* DEF-005 FIX: Step 2 Subject and Delay Inputs */}
+          <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase text-slate-700">Step 2 (Follow-Up 1)</span>
+              <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                <span>Delay:</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={cForm.step2DelayDays}
+                  onChange={(e) => setCForm({ ...cForm, step2DelayDays: Number(e.target.value) })}
+                  className="w-14 rounded border border-slate-300 bg-white px-2 py-0.5 text-xs tabular-nums"
+                />
+                <span>days</span>
+              </div>
+            </div>
+            <input
+              type="text"
+              placeholder="Step 2 Subject (leave blank to thread as Re: Step 1)"
+              value={cForm.step2Subject}
+              onChange={(e) => setCForm({ ...cForm, step2Subject: e.target.value })}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+            />
+            <textarea
+              rows={2}
+              placeholder="Step 2 follow-up body..."
               value={cForm.step2Body}
               onChange={(e) => setCForm({ ...cForm, step2Body: e.target.value })}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+            />
+          </div>
+
+          {/* DEF-005 FIX: Step 3 Subject and Delay Inputs */}
+          <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase text-slate-700">Step 3 (Follow-Up 2)</span>
+              <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                <span>Delay:</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={cForm.step3DelayDays}
+                  onChange={(e) => setCForm({ ...cForm, step3DelayDays: Number(e.target.value) })}
+                  className="w-14 rounded border border-slate-300 bg-white px-2 py-0.5 text-xs tabular-nums"
+                />
+                <span>days</span>
+              </div>
+            </div>
+            <input
+              type="text"
+              placeholder="Step 3 Subject (leave blank to thread as Re: Step 1)"
+              value={cForm.step3Subject}
+              onChange={(e) => setCForm({ ...cForm, step3Subject: e.target.value })}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
             />
             <textarea
-              rows={3}
-              placeholder="Step 3 Final Follow-Up Body"
+              rows={2}
+              placeholder="Step 3 follow-up body..."
               value={cForm.step3Body}
               onChange={(e) => setCForm({ ...cForm, step3Body: e.target.value })}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
             />
           </div>
+
+          {/* Multi-Channel Communication Scripts */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <textarea
-              rows={2}
-              placeholder="LinkedIn Script"
-              value={cForm.linkedinScript}
-              onChange={(e) => setCForm({ ...cForm, linkedinScript: e.target.value })}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
-            />
-            <textarea
-              rows={2}
-              placeholder="WhatsApp Script"
-              value={cForm.whatsappScript}
-              onChange={(e) => setCForm({ ...cForm, whatsappScript: e.target.value })}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
-            />
-            <textarea
-              rows={2}
-              placeholder="Call Script"
-              value={cForm.callScript}
-              onChange={(e) => setCForm({ ...cForm, callScript: e.target.value })}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
-            />
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">LinkedIn Note</label>
+              <textarea
+                rows={2}
+                placeholder="Connection note script..."
+                value={cForm.linkedinScript}
+                onChange={(e) => setCForm({ ...cForm, linkedinScript: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">WhatsApp Script</label>
+              <textarea
+                rows={2}
+                placeholder="WhatsApp business message..."
+                value={cForm.whatsappScript}
+                onChange={(e) => setCForm({ ...cForm, whatsappScript: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">Call Opener Script</label>
+              <textarea
+                rows={2}
+                placeholder="Discovery phone script..."
+                value={cForm.callScript}
+                onChange={(e) => setCForm({ ...cForm, callScript: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              />
+            </div>
           </div>
+
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setCampaignModal(false)}>
               Cancel
