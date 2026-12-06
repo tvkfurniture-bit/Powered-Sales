@@ -56,6 +56,7 @@ export function isBackendConfigured(): boolean {
 
 /**
  * Sends a CORS-safe text/plain JSON POST request to the Google Apps Script Web App.
+ * DEF-014 FIX: Increased timeout to 180000ms (3 minutes) to accommodate Google AI generation latency.
  */
 export async function callApi<T>(
   action: string,
@@ -72,7 +73,10 @@ export async function callApi<T>(
 
   const token = options.skipAuth ? '' : getStoredToken();
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), options.timeoutMs || 35000);
+
+  // DEF-014 FIX: 180-second timeout ensures AI synthesis operations complete without browser abortion
+  const timeoutMs = options.timeoutMs || 180000;
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
   let response: Response;
   try {
@@ -91,7 +95,10 @@ export async function callApi<T>(
   } catch (err: unknown) {
     clearTimeout(timeout);
     if (err instanceof Error && err.name === 'AbortError') {
-      throw new ApiClientError('TIMEOUT', 'The server took too long to respond. Please try again.');
+      throw new ApiClientError(
+        'TIMEOUT',
+        'The server took too long to respond. Google AI is currently processing under heavy queue; please try again.'
+      );
     }
     throw new ApiClientError(
       'NETWORK_ERROR',
