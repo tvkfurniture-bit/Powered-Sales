@@ -118,7 +118,16 @@ export const ClientProspectsPage: React.FC = () => {
       'Approval',
       'Pipeline Stage',
     ];
-    const escapeCsv = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+    // DEF-004 FIX: Neutralize formula injection triggers (=, +, -, @, \t, \r) in CSV export
+    const escapeCsv = (v: unknown) => {
+      let str = String(v ?? '');
+      if (/^[=+\-@\t\r]/.test(str)) {
+        str = "'" + str;
+      }
+      return `"${str.replace(/"/g, '""')}"`;
+    };
+
     const rows = filtered.map((p) =>
       [
         p.companyName,
